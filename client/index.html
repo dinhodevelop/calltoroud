@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Meeting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lobby -->
+  <div id="lobby">
+    <div class="lobby-card">
+      <h1>Video Meeting</h1>
+      <p>Entre em uma sala para iniciar a videochamada</p>
+      <input id="room-input" type="text" placeholder="Nome da sala" autocomplete="off" />
+      <button id="join-btn">Entrar na Reuniao</button>
+    </div>
+  </div>
+
+  <!-- Meeting -->
+  <div id="meeting" class="hidden">
+    <div id="video-grid">
+      <div id="local-video-container" class="video-wrapper local">
+        <video id="local-video" autoplay muted playsinline></video>
+        <span class="name-tag">Voce</span>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="toggle-camera" title="Ligar/Desligar Camera">
+        <span class="btn-icon">cam</span>
+      </button>
+      <button id="toggle-mic" title="Ligar/Desligar Microfone">
+        <span class="btn-icon">mic</span>
+      </button>
+      <button id="share-screen" title="Compartilhar Tela">
+        <span class="btn-icon">screen</span>
+      </button>
+      <button id="toggle-chat" title="Chat">
+        <span class="btn-icon">chat</span>
+      </button>
+      <button id="leave-btn" class="danger" title="Sair da Reuniao">
+        <span class="btn-icon">sair</span>
+      </button>
+      <span id="participant-count">1 participante(s)</span>
+    </div>
+
+    <!-- Chat Panel -->
+    <div id="chat-panel" class="hidden">
+      <div id="chat-header">
+        <span>Chat</span>
+        <button id="close-chat">X</button>
+      </div>
+      <div id="chat-messages"></div>
+      <div id="chat-input-area">
+        <input id="chat-input" type="text" placeholder="Digite uma mensagem..." autocomplete="off" />
+        <button id="chat-send">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
